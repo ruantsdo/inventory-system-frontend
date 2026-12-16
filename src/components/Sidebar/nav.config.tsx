@@ -1,10 +1,7 @@
 import {
-  FaBoxes,
   FaChartBar,
   FaClipboardList,
-  FaExchangeAlt,
-  FaFileAlt,
-  FaLayerGroup,
+  FaIndustry,
   FaTachometerAlt,
   FaUsers,
 } from "react-icons/fa";
@@ -16,6 +13,7 @@ export const NAV_ITEMS: NavItem[] = [
     icon: <FaTachometerAlt size={16} />,
     path: "/dashboard",
   },
+  /* Ocultados temporariamente até implementação dos módulos de negócio:
   {
     label: "Estoque",
     icon: <FaBoxes size={16} />,
@@ -39,6 +37,13 @@ export const NAV_ITEMS: NavItem[] = [
     icon: <FaExchangeAlt size={16} />,
     path: "/movimentacoes",
     permission: "requests.view",
+  },
+  */
+  {
+    label: "Fabricantes",
+    icon: <FaIndustry size={16} />,
+    path: "/manufacturers",
+    permission: "manufacturers.view",
   },
   {
     label: "Usuários",
