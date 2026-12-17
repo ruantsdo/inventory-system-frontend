@@ -86,6 +86,8 @@ export const permissionKeys = [
   "manufacturers.update",
   "manufacturers.delete",
   "manufacturers.restore",
+  "manufacturers.activate",
+  "manufacturers.deactivate",
 
   // purchases
   "purchases.create",
@@ -109,6 +111,8 @@ export const permissionKeys = [
   "suppliers.update",
   "suppliers.delete",
   "suppliers.restore",
+  "suppliers.activate",
+  "suppliers.deactivate",
 
   // system and integration
   "system.settings",
@@ -232,6 +236,8 @@ export const permissionDisplayNames: Record<PermissionKey, string> = {
   "manufacturers.update": "Editar fabricantes",
   "manufacturers.delete": "Excluir fabricantes",
   "manufacturers.restore": "Restaurar fabricantes",
+  "manufacturers.activate": "Ativar fabricantes",
+  "manufacturers.deactivate": "Desativar fabricantes",
 
   // purchases
   "purchases.create": "Criar compras",
@@ -255,6 +261,8 @@ export const permissionDisplayNames: Record<PermissionKey, string> = {
   "suppliers.update": "Editar fornecedores",
   "suppliers.delete": "Excluir fornecedores",
   "suppliers.restore": "Restaurar fornecedores",
+  "suppliers.activate": "Ativar fornecedores",
+  "suppliers.deactivate": "Desativar fornecedores",
 
   // system and integration
   "system.settings": "Configurações do sistema",
