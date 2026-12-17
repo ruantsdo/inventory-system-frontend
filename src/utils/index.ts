@@ -17,6 +17,7 @@ import {
 import { buildManufacturerPayload, isManufacturerFormUnchanged } from "./manufacturers.utils";
 import { navigationHelper } from "./navigation.utils";
 import * as permissionsUtils from "./permissions.utils";
+import { buildSupplierPayload, isSupplierFormUnchanged } from "./suppliers.utils";
 import { buildUserPayload } from "./users.utils";
 
 export {
@@ -29,6 +30,8 @@ export {
   buildUserPayload,
   buildManufacturerPayload,
   isManufacturerFormUnchanged,
+  buildSupplierPayload,
+  isSupplierFormUnchanged,
   slugifyTitle,
   attributesSchemaToRows,
   rowsToAttributesSchema,
