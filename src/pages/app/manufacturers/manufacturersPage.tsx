@@ -1,16 +1,43 @@
 import { Alert, Box, Group, Pagination, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { useState } from "react";
-import { FaExclamationTriangle } from "react-icons/fa";
-import { ActionConfirmModal } from "../../../components";
+import { useCallback, useState } from "react";
+import { FaExclamationTriangle, FaIndustry } from "react-icons/fa";
+import {
+  ActionConfirmModal,
+  type ActionConfirmType,
+  LinkedItemsModal,
+  ResourcePageHeader,
+} from "../../../components";
+import * as manufacturersService from "../../../services/manufacturers";
 import type { ManufacturerOutput } from "../../../types/api.contracts";
 import { ManufacturerDetailModal } from "./components/ManufacturerDetailModal";
 import { ManufacturerFormModal } from "./components/ManufacturerFormModal";
-import { ManufacturerItemsModal } from "./components/ManufacturerItemsModal";
 import { ManufacturersFilters } from "./components/ManufacturersFilters";
-import { ManufacturersHeader } from "./components/ManufacturersHeader";
 import { ManufacturersTable } from "./components/ManufacturersTable";
 import { useManufacturers } from "./hooks/useManufacturers";
+
+const CONFIRM_COPY: Record<
+  "delete" | "deactivate" | "reactivate" | "restore",
+  { title: string; description: string }
+> = {
+  delete: {
+    title: "Remover fabricante?",
+    description:
+      "Esta ação removerá o fabricante da listagem ativa. Fabricantes com itens ou lotes vinculados não podem ser removidos.",
+  },
+  deactivate: {
+    title: "Desativar fabricante?",
+    description: "O fabricante ficará inativo para novos vínculos até ser reativado.",
+  },
+  reactivate: {
+    title: "Ativar fabricante?",
+    description: "O fabricante voltará a ficar ativo para operações no sistema.",
+  },
+  restore: {
+    title: "Restaurar fabricante?",
+    description: "O fabricante voltará a ficar disponível no catálogo do sistema.",
+  },
+};
 
 export function ManufacturersPage() {
   const {
@@ -19,69 +46,124 @@ export function ManufacturersPage() {
     totalPages,
     search,
     isActive,
+    includeDeleted,
+    sortBy,
+    sortOrder,
     selectedDetail,
     loadingDetail,
     editingManufacturer,
     isFormModalOpen,
     saving,
-    deleting,
+    mutating,
     loading,
     error,
+    canCreate,
+    canUpdate,
+    canActivate,
+    canDeactivate,
+    canDelete,
+    canRestore,
     canViewItems,
     handlePageChange,
     handleSearchChange,
-    handleClearSearch,
     handleIsActiveFilterChange,
+    handleIncludeDeletedChange,
+    handleSortChange,
+    handleResetFilters,
     handleViewDetail,
     handleCloseDetail,
     handleOpenCreate,
     handleOpenEdit,
     handleCloseForm,
     handleSave,
+    handleActivate,
+    handleDeactivate,
     handleDelete,
+    handleRestore,
     refetch,
   } = useManufacturers();
 
-  const [deleteOpened, { open: openDelete, close: closeDelete }] = useDisclosure(false);
+  const [confirmOpened, { open: openConfirm, close: closeConfirm }] = useDisclosure(false);
   const [itemsOpened, { open: openItems, close: closeItems }] = useDisclosure(false);
-  const [deletingTarget, setDeletingTarget] = useState<ManufacturerOutput | null>(null);
+  const [confirmTarget, setConfirmTarget] = useState<ManufacturerOutput | null>(null);
+  const [confirmAction, setConfirmAction] = useState<
+    "delete" | "deactivate" | "reactivate" | "restore"
+  >("delete");
 
-  function handleDeleteClick(id: string) {
-    const target = manufacturers.find((m) => m.id === id);
-    if (target) {
-      setDeletingTarget(target);
-      openDelete();
+  const openConfirmation = (
+    manufacturer: ManufacturerOutput,
+    action: "delete" | "deactivate" | "reactivate" | "restore",
+  ) => {
+    setConfirmTarget(manufacturer);
+    setConfirmAction(action);
+    openConfirm();
+  };
+
+  const handleConfirmAction = async () => {
+    if (!confirmTarget) return;
+    try {
+      if (confirmAction === "delete") {
+        await handleDelete(confirmTarget.id);
+      } else if (confirmAction === "deactivate") {
+        await handleDeactivate(confirmTarget.id);
+      } else if (confirmAction === "reactivate") {
+        await handleActivate(confirmTarget.id);
+      } else {
+        await handleRestore(confirmTarget.id);
+      }
+      setConfirmTarget(null);
+      closeConfirm();
+    } catch {
+      return;
     }
-  }
+  };
 
-  async function handleConfirmDelete() {
-    if (deletingTarget) {
-      try {
-        await handleDelete(deletingTarget.id);
-        setDeletingTarget(null);
-        closeDelete();
-      } catch {}
-    }
-  }
-
-  function handleEditClick(manufacturer: ManufacturerOutput) {
-    handleOpenEdit(manufacturer);
-  }
-
-  function handleOpenItemsModal() {
-    openItems();
-  }
+  const fetchLinkedItems = useCallback(
+    async (targetPage: number, pageLimit: number) => {
+      if (!selectedDetail) {
+        return { data: [], total: 0, totalPages: 0 };
+      }
+      const res = await manufacturersService.getManufacturerItems(
+        selectedDetail.id,
+        targetPage,
+        pageLimit,
+      );
+      return {
+        data: res.data,
+        total: res.total,
+        totalPages: res.totalPages,
+      };
+    },
+    [selectedDetail],
+  );
 
   return (
     <Box className="flex flex-col gap-6">
-      <ManufacturersHeader onRefresh={refetch} onCreateNew={handleOpenCreate} loading={loading} />
+      <ResourcePageHeader
+        icon={<FaIndustry size={20} color="var(--primary)" />}
+        title="Controle de Fabricantes"
+        description="Gerenciamento de fabricantes e itens vinculados"
+        loading={loading}
+        onRefresh={refetch}
+        refreshBtnId="manufacturers-refresh-btn"
+        createLabel="Novo Fabricante"
+        createBtnId="manufacturers-create-btn"
+        onCreateNew={handleOpenCreate}
+        canCreate={canCreate}
+      />
 
       <ManufacturersFilters
         search={search}
         onSearchChange={handleSearchChange}
-        onClearSearch={handleClearSearch}
         isActiveFilter={isActive === undefined ? null : String(isActive)}
         onIsActiveFilterChange={handleIsActiveFilterChange}
+        sortBy={sortBy}
+        sortOrder={sortOrder}
+        onSortChange={handleSortChange}
+        canRestore={canRestore}
+        includeDeleted={includeDeleted}
+        onIncludeDeletedChange={handleIncludeDeletedChange}
+        onResetFilters={handleResetFilters}
       />
 
       {error && !loading && (
@@ -99,9 +181,16 @@ export function ManufacturersPage() {
       <ManufacturersTable
         manufacturers={manufacturers}
         loading={loading}
+        canUpdate={canUpdate}
+        canActivate={canActivate}
+        canDeactivate={canDeactivate}
+        canDelete={canDelete}
+        canRestore={canRestore}
         onViewDetail={handleViewDetail}
-        onEdit={handleEditClick}
-        onDelete={handleDeleteClick}
+        onEdit={handleOpenEdit}
+        onToggleActive={(m) => openConfirmation(m, m.isActive ? "deactivate" : "reactivate")}
+        onDelete={(m) => openConfirmation(m, "delete")}
+        onRestore={(m) => openConfirmation(m, "restore")}
       />
 
       {!loading && manufacturers.length > 0 && (
@@ -130,7 +219,7 @@ export function ManufacturersPage() {
         detail={selectedDetail}
         loading={loadingDetail}
         canViewItems={canViewItems}
-        onViewItems={handleOpenItemsModal}
+        onViewItems={openItems}
       />
 
       <ManufacturerFormModal
@@ -141,33 +230,34 @@ export function ManufacturersPage() {
         onSave={handleSave}
       />
 
-      <ManufacturerItemsModal
+      <LinkedItemsModal
         opened={itemsOpened}
         onClose={closeItems}
-        manufacturer={selectedDetail}
+        title="Itens Vinculados"
+        subtitle={selectedDetail?.name}
+        fetchPage={fetchLinkedItems}
       />
 
       <ActionConfirmModal
-        opened={deleteOpened}
-        onClose={closeDelete}
-        action="delete"
-        title="Remover fabricante?"
-        description="Esta ação não pode ser desfeita. Tem certeza que deseja remover permanentemente o seguinte fabricante do sistema?"
-        confirmLabel="Remover"
-        confirmBtnId="manufacturer-confirm-delete-btn"
-        cancelBtnId="manufacturer-cancel-delete-btn"
-        loading={deleting}
-        onConfirm={handleConfirmDelete}
+        opened={confirmOpened}
+        onClose={closeConfirm}
+        action={confirmAction as ActionConfirmType}
+        title={CONFIRM_COPY[confirmAction].title}
+        description={CONFIRM_COPY[confirmAction].description}
+        confirmBtnId={`manufacturer-confirm-${confirmAction}-btn`}
+        cancelBtnId="manufacturer-confirm-cancel-btn"
+        loading={mutating}
+        onConfirm={handleConfirmAction}
         itemDetails={
-          deletingTarget
+          confirmTarget
             ? {
-                avatar: { name: deletingTarget.name },
-                title: deletingTarget.name,
-                subtitle: deletingTarget.cnpj
-                  ? `CNPJ: ${deletingTarget.cnpj}`
-                  : deletingTarget.contact?.email || undefined,
-                badge: deletingTarget.city
-                  ? `${deletingTarget.city.name}${deletingTarget.city.state ? ` / ${deletingTarget.city.state}` : ""}`
+                avatar: { name: confirmTarget.name },
+                title: confirmTarget.name,
+                subtitle: confirmTarget.cnpj
+                  ? `CNPJ: ${confirmTarget.cnpj}`
+                  : confirmTarget.contact?.email || undefined,
+                badge: confirmTarget.city
+                  ? `${confirmTarget.city.name}${confirmTarget.city.state ? ` / ${confirmTarget.city.state}` : ""}`
                   : undefined,
               }
             : undefined
