@@ -8,6 +8,7 @@ import {
   ItemsPage,
   ItemTypesPage,
   ManufacturersPage,
+  SuppliersPage,
   UsersDashboardPage,
 } from "../pages/app";
 import { NotFoundPage } from "../public/pages";
@@ -56,6 +57,14 @@ export const appRoutes: RouteObject[] = [
         element: (
           <PermissionGuard permission="manufacturers.view">
             <ManufacturersPage />
+          </PermissionGuard>
+        ),
+      },
+      {
+        path: "suppliers",
+        element: (
+          <PermissionGuard permission="suppliers.view">
+            <SuppliersPage />
           </PermissionGuard>
         ),
       },

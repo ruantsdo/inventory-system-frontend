@@ -5,6 +5,7 @@ import {
   FaIndustry,
   FaTachometerAlt,
   FaTags,
+  FaTruck,
   FaUsers,
 } from "react-icons/fa";
 import type { NavItem } from "../../types/navigation";
@@ -32,6 +33,12 @@ export const NAV_ITEMS: NavItem[] = [
     icon: <FaIndustry size={16} />,
     path: "/manufacturers",
     permission: "manufacturers.view",
+  },
+  {
+    label: "Fornecedores",
+    icon: <FaTruck size={16} />,
+    path: "/suppliers",
+    permission: "suppliers.view",
   },
   {
     label: "Usuários",
