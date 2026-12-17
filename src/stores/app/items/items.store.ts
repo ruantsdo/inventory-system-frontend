@@ -195,7 +195,7 @@ export const useItemsStore = create<ItemsState>((set, get) => ({
         itemTypesService.getItemTypes({ page: 1, limit: 100, sortBy: "title", sortOrder: "asc" }),
       ),
       loadCatalogEntry("manufacturers", "manufacturersList", canViewManufacturers, () =>
-        manufacturersService.getManufacturers(1, 100),
+        manufacturersService.getManufacturers({ page: 1, limit: 100 }),
       ),
       loadCatalogEntry("suppliers", "suppliersList", canViewSuppliers, () =>
         suppliersService.getSuppliers({ page: 1, limit: 100 }),
@@ -257,6 +257,16 @@ export const useItemsStore = create<ItemsState>((set, get) => ({
       itemTypeSchemasCache: {},
     }));
   },
+
+  invalidateManufacturersCatalog: () =>
+    set((state) => ({
+      catalogsLoaded: { ...state.catalogsLoaded, manufacturers: false },
+    })),
+
+  invalidateSuppliersCatalog: () =>
+    set((state) => ({
+      catalogsLoaded: { ...state.catalogsLoaded, suppliers: false },
+    })),
 
   reset: () => {
     itemsRequestSeq++;

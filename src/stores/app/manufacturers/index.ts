@@ -1,2 +1,6 @@
 export { useManufacturersStore } from "./manufacturers.store";
-export type { ManufacturersState } from "./manufacturers.types";
+export type {
+  ManufacturerSortBy,
+  ManufacturerSortOrder,
+  ManufacturersState,
+} from "./manufacturers.types";

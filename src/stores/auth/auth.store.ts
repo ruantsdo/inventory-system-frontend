@@ -10,6 +10,8 @@ import { authService } from "../../services/auth";
 import { getAllFacilitiesForSession } from "../../services/facilities";
 import { useItemsStore } from "../app/items";
 import { useItemTypesStore } from "../app/itemTypes";
+import { useManufacturersStore } from "../app/manufacturers";
+import { useSuppliersStore } from "../app/suppliers";
 import { useReferenceDataStore } from "../utils";
 import type { AuthState } from "./";
 
@@ -178,6 +180,8 @@ export const useAuthStore = create<AuthState>()(
           } finally {
             useItemsStore.getState().reset();
             useItemTypesStore.getState().reset();
+            useManufacturersStore.getState().reset();
+            useSuppliersStore.getState().reset();
             useReferenceDataStore.getState().reset();
             set({ currentSession: null, hasCheckedAuth: true, errorMessage: null });
           }

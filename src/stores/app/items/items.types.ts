@@ -64,6 +64,8 @@ export interface ItemsState {
   loadAuxiliaryCatalogs: (perms: AuxiliaryCatalogPermissions) => Promise<void>;
   resolveItemTypeSchema: (itemTypeId: string) => Promise<AttributesSchema | null>;
   invalidateItemTypesCatalog: () => void;
+  invalidateManufacturersCatalog: () => void;
+  invalidateSuppliersCatalog: () => void;
   reset: () => void;
   setPage: (page: number) => void;
   setSearch: (search: string) => void;
