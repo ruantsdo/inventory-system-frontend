@@ -1,7 +1,6 @@
 import { Box, Button, Select, TextInput } from "@mantine/core";
-import { useDebouncedValue } from "@mantine/hooks";
-import { useEffect, useState } from "react";
 import { FaSearch, FaTimes } from "react-icons/fa";
+import { useDebouncedSearch } from "../../../../hooks/useDebouncedSearch";
 
 interface ManufacturersFiltersProps {
   search: string;
@@ -18,15 +17,13 @@ export function ManufacturersFilters({
   isActiveFilter,
   onIsActiveFilterChange,
 }: ManufacturersFiltersProps) {
-  const [localSearch, setLocalSearch] = useState(search);
-  const [debounced] = useDebouncedValue(localSearch, 500);
-
-  useEffect(() => {
-    onSearchChange(debounced);
-  }, [debounced, onSearchChange]);
+  const { localSearch, setLocalSearch, clearLocalSearch } = useDebouncedSearch(
+    search,
+    onSearchChange,
+  );
 
   const handleClear = () => {
-    setLocalSearch("");
+    clearLocalSearch();
     onClearSearch();
   };
 
