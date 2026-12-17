@@ -249,6 +249,8 @@ export interface ManufacturerOutput {
   cityId: string | null;
   city?: { id: ID; name: string; state: string | null } | null;
   isActive: boolean;
+  isDeleted?: boolean;
+  deletedAt?: string | Date | null;
   createdByUserId?: string | null;
   updatedByUserId?: string | null;
   createdAt: string | Date;
@@ -285,4 +287,211 @@ export interface PaginatedManufacturerItemsOutput {
   limit: number;
   totalPages: number;
   data: ManufacturerItemOutput[];
+}
+
+export type SupplierContactPayload = ManufacturerContactPayload;
+export type SupplierAddressPayload = ManufacturerAddressPayload;
+
+export interface SupplierOutput {
+  id: ID;
+  name: string;
+  tradeName: string | null;
+  cnpj: string | null;
+  country: string;
+  website: string | null;
+  regulatoryCode: string | null;
+  contact: SupplierContactPayload | null;
+  address: SupplierAddressPayload | null;
+  cityId: string | null;
+  city?: { id: ID; name: string; state: string | null } | null;
+  defaultLeadTimeDays: number | null;
+  minOrderValue: number | string | null;
+  paymentTerms: string | null;
+  notes: string | null;
+  isActive: boolean;
+  isDeleted?: boolean;
+  deletedAt?: string | Date | null;
+  createdByUserId?: string | null;
+  updatedByUserId?: string | null;
+  createdAt: string | Date;
+  updatedAt: string | Date;
+  _count?: { items: number; batches: number };
+}
+
+export interface PaginatedSuppliersOutput {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  data: SupplierOutput[];
+}
+
+export interface QuerySupplierPayload {
+  page?: number | undefined;
+  limit?: number | undefined;
+  search?: string | undefined;
+  cityId?: string | undefined;
+  country?: string | undefined;
+  isActive?: boolean | undefined;
+  includeDeleted?: boolean | undefined;
+  sortBy?: "name" | "tradeName" | "createdAt" | "defaultLeadTimeDays" | "minOrderValue" | undefined;
+  sortOrder?: "asc" | "desc" | undefined;
+}
+
+export type AttributeFieldType = "string" | "number" | "boolean" | "date" | "enum";
+
+export interface AttributeFieldDefinition {
+  label: string;
+  type: AttributeFieldType;
+  required?: boolean | undefined;
+  options?: string[] | undefined;
+}
+
+export type AttributesSchema = Record<string, AttributeFieldDefinition>;
+
+export interface CreateItemTypePayload {
+  slug: string;
+  title: string;
+  description?: string | null | undefined;
+  attributesSchema?: AttributesSchema | null | undefined;
+}
+
+export interface UpdateItemTypePayload {
+  slug?: string | undefined;
+  title?: string | undefined;
+  description?: string | null | undefined;
+  attributesSchema?: AttributesSchema | null | undefined;
+}
+
+export interface QueryItemTypePayload {
+  page?: number | undefined;
+  limit?: number | undefined;
+  search?: string | undefined;
+  includeDeleted?: boolean | undefined;
+  sortBy?: "title" | "slug" | "createdAt" | undefined;
+  sortOrder?: "asc" | "desc" | undefined;
+}
+
+export interface ItemTypeOutput {
+  id: ID;
+  slug: string;
+  title: string;
+  description: string | null;
+  attributesSchema: AttributesSchema | null;
+  isDeleted: boolean;
+  deletedAt: string | Date | null;
+  createdByUserId?: string | null;
+  updatedByUserId?: string | null;
+  createdAt: string | Date;
+  updatedAt: string | Date;
+  _count?: { items: number };
+}
+
+export interface PaginatedItemTypesOutput {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  data: ItemTypeOutput[];
+}
+
+export interface CreateItemPayload {
+  identifier: string;
+  gtin?: string | null | undefined;
+  name: string;
+  description?: string | null | undefined;
+  itemTypeId?: string | null | undefined;
+  unitOfMeasurement: string;
+  unitSize?: number | null | undefined;
+  isActive?: boolean | undefined;
+  attributes?: Record<string, unknown> | null | undefined;
+  manufacturerId?: string | null | undefined;
+  supplierId?: string | null | undefined;
+}
+
+export interface UpdateItemPayload {
+  identifier?: string | undefined;
+  gtin?: string | null | undefined;
+  name?: string | undefined;
+  description?: string | null | undefined;
+  itemTypeId?: string | null | undefined;
+  unitOfMeasurement?: string | undefined;
+  unitSize?: number | null | undefined;
+  isActive?: boolean | undefined;
+  attributes?: Record<string, unknown> | null | undefined;
+  manufacturerId?: string | null | undefined;
+  supplierId?: string | null | undefined;
+}
+
+export interface UpdateItemAttributesPayload {
+  attributes: Record<string, unknown> | null;
+}
+
+export interface QueryItemPayload {
+  page?: number | undefined;
+  limit?: number | undefined;
+  search?: string | undefined;
+  itemTypeId?: string | undefined;
+  manufacturerId?: string | undefined;
+  supplierId?: string | undefined;
+  isActive?: boolean | undefined;
+  includeDeleted?: boolean | undefined;
+  sortBy?: "name" | "identifier" | "createdAt" | "updatedAt" | undefined;
+  sortOrder?: "asc" | "desc" | undefined;
+}
+
+export interface DeepSearchItemPayload {
+  page?: number | undefined;
+  limit?: number | undefined;
+  query?: string | undefined;
+  identifier?: string | undefined;
+  gtin?: string | undefined;
+  name?: string | undefined;
+  itemTypeId?: string | undefined;
+  manufacturerId?: string | undefined;
+  supplierId?: string | undefined;
+  unitOfMeasurement?: string | undefined;
+  isActive?: boolean | undefined;
+  includeDeleted?: boolean | undefined;
+  sortBy?: "name" | "identifier" | "createdAt" | "updatedAt" | undefined;
+  sortOrder?: "asc" | "desc" | undefined;
+}
+
+export interface ItemOutput {
+  id: ID;
+  identifier: string;
+  gtin: string | null;
+  name: string;
+  description: string | null;
+  itemTypeId: string | null;
+  itemType?: { id: ID; slug: string; title: string } | null;
+  unitOfMeasurement: string;
+  unitSize: number | string | null;
+  isActive: boolean;
+  attributes: Record<string, unknown> | null;
+  manufacturerId: string | null;
+  manufacturer?: { id: ID; name: string; tradeName: string | null } | null;
+  supplierId: string | null;
+  supplier?: { id: ID; name: string; tradeName: string | null } | null;
+  version: number;
+  isDeleted: boolean;
+  deletedAt: string | Date | null;
+  createdByUserId?: string | null;
+  updatedByUserId?: string | null;
+  createdAt: string | Date;
+  updatedAt: string | Date;
+  _count?: {
+    batches: number;
+    inventory: number;
+    movements: number;
+    requests: number;
+  };
+}
+
+export interface PaginatedItemsOutput {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  data: ItemOutput[];
 }
