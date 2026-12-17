@@ -3,6 +3,7 @@ import type {
   ManufacturerOutput,
   PaginatedManufacturerItemsOutput,
   PaginatedManufacturersOutput,
+  QueryManufacturerPayload,
   UpdateManufacturerPayload,
 } from "../../types/api.contracts";
 import { apiClient } from "../api.client";
@@ -13,17 +14,21 @@ interface ManufacturerEnvelope {
 }
 
 export async function getManufacturers(
-  page = 1,
-  limit = 20,
-  search?: string,
-  isActive?: boolean,
+  query: QueryManufacturerPayload = {},
 ): Promise<PaginatedManufacturersOutput> {
-  const params = new URLSearchParams({ page: String(page), limit: String(limit) });
-  if (search) params.set("search", search);
-  if (isActive !== undefined) params.set("isActive", String(isActive));
-  const { data } = await apiClient.get<PaginatedManufacturersOutput>(
-    `/api/manufacturers?${params.toString()}`,
-  );
+  const { data } = await apiClient.get<PaginatedManufacturersOutput>("/api/manufacturers", {
+    params: {
+      page: query.page ?? 1,
+      limit: query.limit ?? 20,
+      ...(query.search ? { search: query.search } : {}),
+      ...(query.cityId ? { cityId: query.cityId } : {}),
+      ...(query.country ? { country: query.country } : {}),
+      ...(query.isActive !== undefined ? { isActive: query.isActive } : {}),
+      ...(query.includeDeleted ? { includeDeleted: true } : {}),
+      ...(query.sortBy ? { sortBy: query.sortBy } : {}),
+      ...(query.sortOrder ? { sortOrder: query.sortOrder } : {}),
+    },
+  });
   return data;
 }
 
@@ -35,11 +40,13 @@ export async function getManufacturerById(id: string): Promise<ManufacturerOutpu
 export async function getManufacturerItems(
   id: string,
   page = 1,
-  limit = 10,
+  limit = 20,
 ): Promise<PaginatedManufacturerItemsOutput> {
-  const params = new URLSearchParams({ page: String(page), limit: String(limit) });
   const { data } = await apiClient.get<PaginatedManufacturerItemsOutput>(
-    `/api/manufacturers/${id}/items?${params.toString()}`,
+    `/api/manufacturers/${id}/items`,
+    {
+      params: { page, limit },
+    },
   );
   return data;
 }
@@ -56,6 +63,23 @@ export async function updateManufacturer(
   payload: UpdateManufacturerPayload,
 ): Promise<ManufacturerOutput> {
   const { data } = await apiClient.put<ManufacturerEnvelope>(`/api/manufacturers/${id}`, payload);
+  return data.manufacturer;
+}
+
+export async function activateManufacturer(id: string): Promise<ManufacturerOutput> {
+  const { data } = await apiClient.patch<ManufacturerEnvelope>(`/api/manufacturers/${id}/activate`);
+  return data.manufacturer;
+}
+
+export async function deactivateManufacturer(id: string): Promise<ManufacturerOutput> {
+  const { data } = await apiClient.patch<ManufacturerEnvelope>(
+    `/api/manufacturers/${id}/deactivate`,
+  );
+  return data.manufacturer;
+}
+
+export async function restoreManufacturer(id: string): Promise<ManufacturerOutput> {
+  const { data } = await apiClient.patch<ManufacturerEnvelope>(`/api/manufacturers/${id}/restore`);
   return data.manufacturer;
 }
 

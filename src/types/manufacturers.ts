@@ -1,4 +1,5 @@
 import type { ManufacturerFormValues } from "../schemas/manufacturers";
+import { EMPTY_SUPPLY_CHAIN_BASE_FORM } from "../schemas/supplyChain";
 import type {
   CreateManufacturerPayload,
   ManufacturerAddressPayload,
@@ -7,27 +8,12 @@ import type {
   ManufacturerOutput,
   PaginatedManufacturerItemsOutput,
   PaginatedManufacturersOutput,
+  QueryManufacturerPayload,
   UpdateManufacturerPayload,
 } from "./api.contracts";
 
 export const EMPTY_MANUFACTURER_FORM: ManufacturerFormValues = {
-  name: "",
-  tradeName: "",
-  country: "BR",
-  cnpj: "",
-  regulatoryCode: "",
-  website: "",
-  state: "",
-  cityId: "",
-  zipCode: "",
-  street: "",
-  number: "",
-  complement: "",
-  neighborhood: "",
-  contactPerson: "",
-  email: "",
-  phone: "",
-  isActive: true,
+  ...EMPTY_SUPPLY_CHAIN_BASE_FORM,
 };
 
 export type {
@@ -38,6 +24,7 @@ export type {
   UpdateManufacturerPayload,
   ManufacturerOutput,
   PaginatedManufacturersOutput,
+  QueryManufacturerPayload,
   ManufacturerItemOutput,
   PaginatedManufacturerItemsOutput,
 };
