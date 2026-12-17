@@ -1,3 +1,5 @@
+import { useItemsStore } from "../stores/app/items";
+import { useItemTypesStore } from "../stores/app/itemTypes";
 import { useAuthStore } from "../stores/auth";
 
 export function useFacilityContext() {
@@ -30,13 +32,19 @@ export function useFacilityContext() {
     if (!currentSession) return;
 
     const selected = facilities.find((f) => f.id === facilityId) ?? null;
+    const nextFacilityId = selected?.id ?? null;
     const activeRoleDisplayName = resolveRoleForFacility(facilityId);
+
+    if (nextFacilityId !== currentSession.activeContext?.facilityId) {
+      useItemsStore.getState().reset();
+      useItemTypesStore.getState().reset();
+    }
 
     setCurrentSession({
       ...currentSession,
       activeContext: {
         ...currentSession.activeContext,
-        facilityId: selected?.id ?? null,
+        facilityId: nextFacilityId,
         facilityName: selected?.name ?? null,
         isGlobal: !selected || selected.id === "ALL",
         activeRoleDisplayName,

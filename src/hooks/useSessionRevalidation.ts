@@ -1,13 +1,17 @@
 import { useEffect, useRef } from "react";
 import { useAuthStore } from "../stores/auth";
 
-const revalidationDebounceInMs = 5000;
+const revalidationDebounceInMs = 120000;
 
 export function useSessionRevalidation() {
   const revalidateSession = useAuthStore((state) => state.revalidateSession);
   const lastCheckRef = useRef<number>(0);
 
   useEffect(() => {
+    if (lastCheckRef.current === 0) {
+      lastCheckRef.current = Date.now();
+    }
+
     const tryRevalidate = () => {
       const now = Date.now();
       if (now - lastCheckRef.current < revalidationDebounceInMs) return;
