@@ -1,7 +1,6 @@
 import { Box, SegmentedControl, TextInput } from "@mantine/core";
-import { useDebouncedValue } from "@mantine/hooks";
-import { useEffect, useState } from "react";
 import { FaSearch } from "react-icons/fa";
+import { useDebouncedSearch } from "../../../../../hooks/useDebouncedSearch";
 import type { UserStatusFilter } from "../../../../../types/usersDashboard";
 
 interface UsersDashboardFiltersProps {
@@ -15,12 +14,7 @@ export function UsersDashboardFilters({
   onStatusChange,
   statusFilter,
 }: UsersDashboardFiltersProps) {
-  const [localSearch, setLocalSearch] = useState("");
-  const [debounced] = useDebouncedValue(localSearch, 350);
-
-  useEffect(() => {
-    onSearchChange(debounced);
-  }, [debounced, onSearchChange]);
+  const { localSearch, setLocalSearch } = useDebouncedSearch("", onSearchChange, 350);
 
   return (
     <Box className="flex flex-col sm:flex-row gap-3 items-start sm:items-end">

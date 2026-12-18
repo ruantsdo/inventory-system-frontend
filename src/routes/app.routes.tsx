@@ -1,11 +1,14 @@
 import type { RouteObject } from "react-router";
 import { AppLayout } from "../layouts/AppLayout";
-import { HomePage } from "../pages/app";
 import {
   AuditsPage,
   CreateUserPage,
   EditUserPage,
+  HomePage,
+  ItemsPage,
+  ItemTypesPage,
   ManufacturersPage,
+  SuppliersPage,
   UsersDashboardPage,
 } from "../pages/app";
 import { NotFoundPage } from "../public/pages";
@@ -54,6 +57,30 @@ export const appRoutes: RouteObject[] = [
         element: (
           <PermissionGuard permission="manufacturers.view">
             <ManufacturersPage />
+          </PermissionGuard>
+        ),
+      },
+      {
+        path: "suppliers",
+        element: (
+          <PermissionGuard permission="suppliers.view">
+            <SuppliersPage />
+          </PermissionGuard>
+        ),
+      },
+      {
+        path: "item-types",
+        element: (
+          <PermissionGuard permission="item_types.view">
+            <ItemTypesPage />
+          </PermissionGuard>
+        ),
+      },
+      {
+        path: "items",
+        element: (
+          <PermissionGuard permission="items.view">
+            <ItemsPage />
           </PermissionGuard>
         ),
       },

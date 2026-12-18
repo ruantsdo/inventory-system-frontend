@@ -8,6 +8,11 @@ import type {
 } from "../../schemas/auth";
 import { authService } from "../../services/auth";
 import { getAllFacilitiesForSession } from "../../services/facilities";
+import { useItemsStore } from "../app/items";
+import { useItemTypesStore } from "../app/itemTypes";
+import { useManufacturersStore } from "../app/manufacturers";
+import { useSuppliersStore } from "../app/suppliers";
+import { useReferenceDataStore } from "../utils";
 import type { AuthState } from "./";
 
 export const useAuthStore = create<AuthState>()(
@@ -50,6 +55,10 @@ export const useAuthStore = create<AuthState>()(
             (error as { response?: { status?: number } })?.response?.status ??
             (error as { status?: number })?.status ??
             null;
+
+          if (status === 429 || (status !== null && status >= 500)) {
+            return;
+          }
 
           const isNetworkError = status === null;
           const title = isNetworkError
@@ -169,6 +178,11 @@ export const useAuthStore = create<AuthState>()(
               autoClose: 8000,
             });
           } finally {
+            useItemsStore.getState().reset();
+            useItemTypesStore.getState().reset();
+            useManufacturersStore.getState().reset();
+            useSuppliersStore.getState().reset();
+            useReferenceDataStore.getState().reset();
             set({ currentSession: null, hasCheckedAuth: true, errorMessage: null });
           }
         },

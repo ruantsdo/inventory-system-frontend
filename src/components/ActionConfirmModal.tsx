@@ -1,4 +1,15 @@
-import { Avatar, Box, Button, Card, Group, Modal, type ModalProps, Stack, Text, Title } from "@mantine/core";
+import {
+  Avatar,
+  Box,
+  Button,
+  Card,
+  Group,
+  Modal,
+  type ModalProps,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
 import { useState } from "react";
 import { FaExclamationTriangle } from "react-icons/fa";
 
@@ -6,6 +17,7 @@ export type ActionConfirmType =
   | "delete"
   | "deactivate"
   | "reactivate"
+  | "restore"
   | "warning"
   | "info"
   | "success"
@@ -90,6 +102,17 @@ const ACTION_PRESETS: Record<ActionConfirmType, ActionPresetConfig> = {
     iconBg: "color-mix(in srgb, var(--status-success) 15%, transparent)",
     confirmBtnId: "confirm-reactivate-btn",
     cancelBtnId: "cancel-reactivate-btn",
+  },
+  restore: {
+    title: "Restaurar registro?",
+    description:
+      "O registro voltará a ficar disponível no sistema. Tem certeza que deseja restaurá-lo?",
+    confirmColor: "teal",
+    confirmLabel: "Restaurar",
+    iconColor: "var(--status-success)",
+    iconBg: "color-mix(in srgb, var(--status-success) 15%, transparent)",
+    confirmBtnId: "confirm-restore-btn",
+    cancelBtnId: "cancel-restore-btn",
   },
   warning: {
     title: "Atenção",
@@ -257,8 +280,8 @@ export function ActionConfirmModal({
                   </Text>
                 )}
 
-                {itemDetails.badge && (
-                  typeof itemDetails.badge === "string" ? (
+                {itemDetails.badge &&
+                  (typeof itemDetails.badge === "string" ? (
                     <Text
                       size="10px"
                       c="var(--text-secondary)"
@@ -270,8 +293,7 @@ export function ActionConfirmModal({
                     </Text>
                   ) : (
                     <Box mt={2}>{itemDetails.badge}</Box>
-                  )
-                )}
+                  ))}
 
                 {itemDetails.extra && <Box mt={4}>{itemDetails.extra}</Box>}
               </Box>

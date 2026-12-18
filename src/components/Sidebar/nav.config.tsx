@@ -1,8 +1,11 @@
 import {
+  FaBoxes,
   FaChartBar,
   FaClipboardList,
   FaIndustry,
   FaTachometerAlt,
+  FaTags,
+  FaTruck,
   FaUsers,
 } from "react-icons/fa";
 import type { NavItem } from "../../types/navigation";
@@ -13,37 +16,29 @@ export const NAV_ITEMS: NavItem[] = [
     icon: <FaTachometerAlt size={16} />,
     path: "/dashboard",
   },
-  /* Ocultados temporariamente até implementação dos módulos de negócio:
   {
-    label: "Estoque",
+    label: "Itens",
     icon: <FaBoxes size={16} />,
-    path: "/estoque",
-    permission: "inventory.view",
+    path: "/items",
+    permission: "items.view",
   },
   {
-    label: "Requisições",
-    icon: <FaFileAlt size={16} />,
-    path: "/requisicoes",
-    permission: "requests.view",
+    label: "Tipos de Itens",
+    icon: <FaTags size={16} />,
+    path: "/item-types",
+    permission: "item_types.view",
   },
-  {
-    label: "Lotes",
-    icon: <FaLayerGroup size={16} />,
-    path: "/lotes",
-    permission: "batches.view",
-  },
-  {
-    label: "Movimentações",
-    icon: <FaExchangeAlt size={16} />,
-    path: "/movimentacoes",
-    permission: "requests.view",
-  },
-  */
   {
     label: "Fabricantes",
     icon: <FaIndustry size={16} />,
     path: "/manufacturers",
     permission: "manufacturers.view",
+  },
+  {
+    label: "Fornecedores",
+    icon: <FaTruck size={16} />,
+    path: "/suppliers",
+    permission: "suppliers.view",
   },
   {
     label: "Usuários",

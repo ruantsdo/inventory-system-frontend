@@ -3,9 +3,12 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 
 import "@mantine/core/styles.css";
+import "@mantine/dates/styles.css";
 import "@mantine/notifications/styles.css";
+import "dayjs/locale/pt-br";
 
 import { MantineProvider, useComputedColorScheme } from "@mantine/core";
+import { DatesProvider } from "@mantine/dates";
 import { Notifications } from "@mantine/notifications";
 
 import { RouterProvider } from "react-router";
@@ -49,10 +52,12 @@ if (!rootElement) throw new Error("Elemento root não encontrado. Verifique o in
 createRoot(rootElement).render(
   <StrictMode>
     <MantineProvider>
-      <ErrorBoundary>
-        <Notifications />
-        <App />
-      </ErrorBoundary>
+      <DatesProvider settings={{ locale: "pt-br" }}>
+        <ErrorBoundary>
+          <Notifications />
+          <App />
+        </ErrorBoundary>
+      </DatesProvider>
     </MantineProvider>
   </StrictMode>,
 );

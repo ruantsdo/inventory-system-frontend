@@ -1,13 +1,32 @@
 import { Box, Button, Text, Title } from "@mantine/core";
-import { FaIndustry, FaPlus, FaSync } from "react-icons/fa";
+import type { ReactNode } from "react";
+import { FaPlus, FaSync } from "react-icons/fa";
 
-interface ManufacturersHeaderProps {
-  onRefresh: () => void;
-  onCreateNew: () => void;
+export interface ResourcePageHeaderProps {
+  icon: ReactNode;
+  title: string;
+  description: string;
   loading: boolean;
+  onRefresh: () => void;
+  refreshBtnId: string;
+  createLabel?: string;
+  createBtnId?: string;
+  onCreateNew?: () => void;
+  canCreate?: boolean;
 }
 
-export function ManufacturersHeader({ onRefresh, onCreateNew, loading }: ManufacturersHeaderProps) {
+export function ResourcePageHeader({
+  icon,
+  title,
+  description,
+  loading,
+  onRefresh,
+  refreshBtnId,
+  createLabel,
+  createBtnId,
+  onCreateNew,
+  canCreate = true,
+}: ResourcePageHeaderProps) {
   return (
     <Box className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <Box className="flex items-center gap-3">
@@ -23,21 +42,21 @@ export function ManufacturersHeader({ onRefresh, onCreateNew, loading }: Manufac
             flexShrink: 0,
           }}
         >
-          <FaIndustry size={20} color="var(--primary)" />
+          {icon}
         </Box>
         <Box>
           <Title order={3} c="var(--text-main)">
-            Controle de Fabricantes
+            {title}
           </Title>
           <Text size="sm" c="var(--text-secondary)" mt={2}>
-            Gerenciamento de fabricantes e itens vinculados
+            {description}
           </Text>
         </Box>
       </Box>
 
       <Box className="flex gap-2">
         <Button
-          id="manufacturers-refresh-btn"
+          id={refreshBtnId}
           leftSection={<FaSync size={13} />}
           radius="md"
           variant="outline"
@@ -47,14 +66,16 @@ export function ManufacturersHeader({ onRefresh, onCreateNew, loading }: Manufac
         >
           Atualizar
         </Button>
-        <Button
-          id="manufacturers-create-btn"
-          leftSection={<FaPlus size={13} />}
-          radius="md"
-          onClick={onCreateNew}
-        >
-          Novo Fabricante
-        </Button>
+        {canCreate && onCreateNew && createLabel && (
+          <Button
+            id={createBtnId}
+            leftSection={<FaPlus size={13} />}
+            radius="md"
+            onClick={onCreateNew}
+          >
+            {createLabel}
+          </Button>
+        )}
       </Box>
     </Box>
   );
