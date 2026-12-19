@@ -14,6 +14,12 @@ import {
   rowsToAttributesSchema,
   slugifyTitle,
 } from "./itemTypes.utils";
+import {
+  buildCreateLocationPayload,
+  buildUpdateLocationPayload,
+  isLocationFormUnchanged,
+  normalizeLocationCode,
+} from "./locations.utils";
 import { buildManufacturerPayload, isManufacturerFormUnchanged } from "./manufacturers.utils";
 import { navigationHelper } from "./navigation.utils";
 import * as permissionsUtils from "./permissions.utils";
@@ -30,6 +36,10 @@ export {
   buildUserPayload,
   buildManufacturerPayload,
   isManufacturerFormUnchanged,
+  normalizeLocationCode,
+  buildCreateLocationPayload,
+  buildUpdateLocationPayload,
+  isLocationFormUnchanged,
   buildSupplierPayload,
   isSupplierFormUnchanged,
   slugifyTitle,
