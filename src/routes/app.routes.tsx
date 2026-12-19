@@ -7,6 +7,7 @@ import {
   HomePage,
   ItemsPage,
   ItemTypesPage,
+  LocationsPage,
   ManufacturersPage,
   SuppliersPage,
   UsersDashboardPage,
@@ -81,6 +82,14 @@ export const appRoutes: RouteObject[] = [
         element: (
           <PermissionGuard permission="items.view">
             <ItemsPage />
+          </PermissionGuard>
+        ),
+      },
+      {
+        path: "locations",
+        element: (
+          <PermissionGuard permission="locations.view">
+            <LocationsPage />
           </PermissionGuard>
         ),
       },

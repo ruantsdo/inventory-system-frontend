@@ -3,6 +3,7 @@ import {
   FaChartBar,
   FaClipboardList,
   FaIndustry,
+  FaMapMarkerAlt,
   FaTachometerAlt,
   FaTags,
   FaTruck,
@@ -39,6 +40,12 @@ export const NAV_ITEMS: NavItem[] = [
     icon: <FaTruck size={16} />,
     path: "/suppliers",
     permission: "suppliers.view",
+  },
+  {
+    label: "Locais de Estoque",
+    icon: <FaMapMarkerAlt size={16} />,
+    path: "/locations",
+    permission: "locations.view",
   },
   {
     label: "Usuários",
