@@ -1,5 +1,6 @@
 import { useItemsStore } from "../stores/app/items";
 import { useItemTypesStore } from "../stores/app/itemTypes";
+import { useLocationsStore } from "../stores/app/locations";
 import { useManufacturersStore } from "../stores/app/manufacturers";
 import { useSuppliersStore } from "../stores/app/suppliers";
 import { useAuthStore } from "../stores/auth";
@@ -40,6 +41,7 @@ export function useFacilityContext() {
     if (nextFacilityId !== currentSession.activeContext?.facilityId) {
       useItemsStore.getState().reset();
       useItemTypesStore.getState().reset();
+      useLocationsStore.getState().reset();
       useManufacturersStore.getState().reset();
       useSuppliersStore.getState().reset();
     }

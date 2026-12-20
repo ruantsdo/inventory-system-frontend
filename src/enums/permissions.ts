@@ -80,6 +80,15 @@ export const permissionKeys = [
   "item_types.delete",
   "item_types.restore",
 
+  // locations
+  "locations.view",
+  "locations.create",
+  "locations.update",
+  "locations.delete",
+  "locations.restore",
+  "locations.activate",
+  "locations.deactivate",
+
   // manufacturers
   "manufacturers.view",
   "manufacturers.create",
@@ -229,6 +238,15 @@ export const permissionDisplayNames: Record<PermissionKey, string> = {
   "item_types.update": "Editar tipos de item",
   "item_types.delete": "Excluir tipos de item",
   "item_types.restore": "Restaurar tipos de item",
+
+  // locations
+  "locations.view": "Visualizar localizações",
+  "locations.create": "Criar localizações",
+  "locations.update": "Editar localizações",
+  "locations.delete": "Excluir localizações",
+  "locations.restore": "Restaurar localizações",
+  "locations.activate": "Ativar localizações",
+  "locations.deactivate": "Desativar localizações",
 
   // manufacturers
   "manufacturers.view": "Visualizar fabricantes",
