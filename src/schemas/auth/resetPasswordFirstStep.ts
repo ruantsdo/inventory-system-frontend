@@ -1,8 +1,5 @@
-import dayjs from "dayjs";
-import customParseFormat from "dayjs/plugin/customParseFormat";
 import { z } from "zod";
-
-dayjs.extend(customParseFormat);
+import { parseBrDateToIsoDateOnly } from "../../utils/date.utils";
 
 export const resetPasswordFirstStepSchema = z.object({
   cpf: z
@@ -16,7 +13,7 @@ export const resetPasswordFirstStepSchema = z.object({
   birthDate: z
     .string()
     .min(1, "Data de nascimento é obrigatória")
-    .refine((val) => dayjs(val, "DD/MM/YYYY", true).isValid(), "Data inválida (DD/MM/AAAA)"),
+    .refine((val) => parseBrDateToIsoDateOnly(val) !== null, "Data inválida (DD/MM/AAAA)"),
 });
 
 export type ResetPasswordFirstStepRequest = z.infer<typeof resetPasswordFirstStepSchema>;

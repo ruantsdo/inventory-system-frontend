@@ -22,6 +22,7 @@ import {
   resetPasswordFirstStepSchema,
 } from "../../schemas/auth";
 import { useAuthStore } from "../../stores/auth";
+import { parseBrDateToIsoDateOnly } from "../../utils/date.utils";
 
 export function ResetPasswordFirstStepPage() {
   const { resetPasswordFirstStep, isLoading } = useAuthStore();
@@ -41,7 +42,12 @@ export function ResetPasswordFirstStepPage() {
   });
 
   const onSubmit = async (data: ResetPasswordFirstStepRequest) => {
-    const success: boolean = await resetPasswordFirstStep(data);
+    const birthDateIso = parseBrDateToIsoDateOnly(data.birthDate);
+    if (!birthDateIso) return;
+    const success: boolean = await resetPasswordFirstStep({
+      ...data,
+      birthDate: birthDateIso,
+    });
 
     if (success) {
       setLockSubmit(true);
