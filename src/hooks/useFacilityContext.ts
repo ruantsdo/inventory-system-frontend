@@ -1,3 +1,4 @@
+import { useBatchesStore } from "../stores/app/batches";
 import { useItemsStore } from "../stores/app/items";
 import { useItemTypesStore } from "../stores/app/itemTypes";
 import { useLocationsStore } from "../stores/app/locations";
@@ -39,6 +40,7 @@ export function useFacilityContext() {
     const activeRoleDisplayName = resolveRoleForFacility(facilityId);
 
     if (nextFacilityId !== currentSession.activeContext?.facilityId) {
+      useBatchesStore.getState().reset();
       useItemsStore.getState().reset();
       useItemTypesStore.getState().reset();
       useLocationsStore.getState().reset();

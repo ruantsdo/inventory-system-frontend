@@ -8,6 +8,7 @@ import type {
 } from "../../schemas/auth";
 import { authService } from "../../services/auth";
 import { getAllFacilitiesForSession } from "../../services/facilities";
+import { useBatchesStore } from "../app/batches";
 import { useItemsStore } from "../app/items";
 import { useItemTypesStore } from "../app/itemTypes";
 import { useLocationsStore } from "../app/locations";
@@ -179,6 +180,7 @@ export const useAuthStore = create<AuthState>()(
               autoClose: 8000,
             });
           } finally {
+            useBatchesStore.getState().reset();
             useItemsStore.getState().reset();
             useItemTypesStore.getState().reset();
             useLocationsStore.getState().reset();
