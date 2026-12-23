@@ -70,6 +70,7 @@ export function useItems() {
   const canViewItemTypes = hasPermission(currentSession, "item_types.view");
   const canViewManufacturers = hasPermission(currentSession, "manufacturers.view");
   const canViewSuppliers = hasPermission(currentSession, "suppliers.view");
+  const canViewBatches = hasPermission(currentSession, "batches.view");
 
   useEffect(() => {
     void [
@@ -199,6 +200,7 @@ export function useItems() {
     canViewItemTypes,
     canViewManufacturers,
     canViewSuppliers,
+    canViewBatches,
     itemTypeOptions,
     manufacturerOptions,
     supplierOptions,

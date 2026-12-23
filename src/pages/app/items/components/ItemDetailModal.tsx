@@ -1,6 +1,7 @@
 import {
   Badge,
   Box,
+  Button,
   Divider,
   Group,
   Loader,
@@ -9,18 +10,24 @@ import {
   Stack,
   Text,
   ThemeIcon,
+  Tooltip,
 } from "@mantine/core";
 import { useEffect, useState } from "react";
 import { FaBoxes, FaClock, FaIndustry, FaLayerGroup, FaSlidersH } from "react-icons/fa";
 import { DetailInfoRow, DetailSectionHeader } from "../../../../components";
 import type { AttributesSchema, ItemOutput } from "../../../../types/api.contracts";
-import { formatToBrDate } from "../../../../utils/date.utils";
+import {
+  formatDateOnlyToBr,
+  formatTimestampToBrDateTime,
+} from "../../../../utils/date.utils";
 
 interface ItemDetailModalProps {
   opened: boolean;
   onClose: () => void;
   detail: ItemOutput | null;
   loading: boolean;
+  canViewBatches: boolean;
+  onViewBatches: () => void;
   resolveItemTypeSchema: (itemTypeId: string) => Promise<AttributesSchema | null>;
 }
 
@@ -30,7 +37,7 @@ function formatAttributeValue(value: unknown, type?: AttributesSchema[string]["t
     return value ? "Sim" : "Não";
   }
   if (type === "date") {
-    return formatToBrDate(String(value)) || String(value);
+    return formatDateOnlyToBr(String(value)) || String(value);
   }
   return String(value);
 }
@@ -45,6 +52,8 @@ export function ItemDetailModal({
   onClose,
   detail,
   loading,
+  canViewBatches,
+  onViewBatches,
   resolveItemTypeSchema,
 }: ItemDetailModalProps) {
   const [fetchedSchema, setFetchedSchema] = useState<{
@@ -190,21 +199,45 @@ export function ItemDetailModal({
               <Divider />
               <Box>
                 <DetailSectionHeader icon={<FaLayerGroup size={12} />} label="Vínculos" />
-                <Group gap="xs" wrap="wrap">
-                  <Badge variant="light" color="blue" radius="sm">
-                    {detail._count.batches} lote{detail._count.batches === 1 ? "" : "s"}
-                  </Badge>
-                  <Badge variant="light" color="green" radius="sm">
-                    {detail._count.inventory} estoque
-                  </Badge>
-                  <Badge variant="light" color="violet" radius="sm">
-                    {detail._count.movements} movimentaç
-                    {detail._count.movements === 1 ? "ão" : "ões"}
-                  </Badge>
-                  <Badge variant="light" color="orange" radius="sm">
-                    {detail._count.requests} solicitaç
-                    {detail._count.requests === 1 ? "ão" : "ões"}
-                  </Badge>
+                <Group gap="xs" wrap="wrap" justify="space-between" align="center">
+                  <Group gap="xs" wrap="wrap">
+                    <Badge variant="light" color="blue" radius="sm">
+                      {detail._count.batches} lote{detail._count.batches === 1 ? "" : "s"}
+                    </Badge>
+                    <Badge variant="light" color="green" radius="sm">
+                      {detail._count.inventory} estoque
+                    </Badge>
+                    <Badge variant="light" color="violet" radius="sm">
+                      {detail._count.movements} movimentaç
+                      {detail._count.movements === 1 ? "ão" : "ões"}
+                    </Badge>
+                    <Badge variant="light" color="orange" radius="sm">
+                      {detail._count.requests} solicitaç
+                      {detail._count.requests === 1 ? "ão" : "ões"}
+                    </Badge>
+                  </Group>
+
+                  {canViewBatches ? (
+                    <Button
+                      id="item-view-batches-btn"
+                      size="xs"
+                      variant="light"
+                      radius="md"
+                      leftSection={<FaLayerGroup size={11} />}
+                      onClick={onViewBatches}
+                      disabled={detail._count.batches === 0}
+                    >
+                      Visualizar Lotes do Item
+                    </Button>
+                  ) : (
+                    <Tooltip label="Você não tem permissão para visualizar lotes" withArrow>
+                      <span>
+                        <Button size="xs" variant="light" radius="md" disabled>
+                          Visualizar Lotes do Item
+                        </Button>
+                      </span>
+                    </Tooltip>
+                  )}
                 </Group>
               </Box>
             </>
@@ -215,15 +248,18 @@ export function ItemDetailModal({
           <Box>
             <DetailSectionHeader icon={<FaClock size={12} />} label="Registro e Auditoria" />
             <Stack gap="xs">
-              <DetailInfoRow label="Criado em" value={formatToBrDate(String(detail.createdAt))} />
+              <DetailInfoRow
+                label="Criado em"
+                value={formatTimestampToBrDateTime(detail.createdAt)}
+              />
               <DetailInfoRow
                 label="Atualizado em"
-                value={formatToBrDate(String(detail.updatedAt))}
+                value={formatTimestampToBrDateTime(detail.updatedAt)}
               />
               {detail.deletedAt && (
                 <DetailInfoRow
                   label="Excluído em"
-                  value={formatToBrDate(String(detail.deletedAt))}
+                  value={formatTimestampToBrDateTime(detail.deletedAt)}
                 />
               )}
             </Stack>

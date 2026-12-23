@@ -1,6 +1,7 @@
 import type {
   CreateItemPayload,
   ItemOutput,
+  PaginatedItemBatchesOutput,
   PaginatedItemsOutput,
   QueryItemPayload,
   UpdateItemAttributesPayload,
@@ -34,6 +35,17 @@ export async function getItems(query: QueryItemPayload = {}): Promise<PaginatedI
 export async function getItemById(id: string): Promise<ItemOutput> {
   const { data } = await apiClient.get<ItemEnvelope>(`/api/items/${id}`);
   return data.item;
+}
+
+export async function getItemBatches(
+  id: string,
+  page = 1,
+  limit = 20,
+): Promise<PaginatedItemBatchesOutput> {
+  const { data } = await apiClient.get<PaginatedItemBatchesOutput>(`/api/items/${id}/batches`, {
+    params: { page, limit },
+  });
+  return data;
 }
 
 export async function createItem(payload: CreateItemPayload): Promise<ItemOutput> {

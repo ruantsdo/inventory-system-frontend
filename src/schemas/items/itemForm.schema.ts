@@ -1,4 +1,3 @@
-import dayjs from "dayjs";
 import { z } from "zod";
 import type {
   AttributeFieldDefinition,
@@ -6,6 +5,7 @@ import type {
   AttributesSchema,
 } from "../../types/api.contracts";
 import type { ItemFormValues } from "../../types/items";
+import { isValidIsoDateOnly } from "../../utils/date.utils";
 
 const GTIN_REGEX = /^(\d{8}|\d{12}|\d{13}|\d{14})$/;
 
@@ -20,9 +20,7 @@ const ATTRIBUTE_TYPE_VALIDATORS: Record<
   boolean: (val, def) =>
     typeof val === "boolean" ? null : `O campo "${def.label}" deve ser verdadeiro ou falso.`,
   date: (val, def) =>
-    typeof val === "string" && dayjs(val).isValid()
-      ? null
-      : `O campo "${def.label}" deve ser uma data válida.`,
+    isValidIsoDateOnly(val) ? null : `O campo "${def.label}" deve ser uma data válida.`,
   enum: (val, def) =>
     typeof val === "string" && (def.options ?? []).includes(val)
       ? null

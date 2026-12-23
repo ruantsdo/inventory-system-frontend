@@ -1,6 +1,6 @@
-import dayjs from "dayjs";
 import type { AttributeFieldDefinition, AttributesSchema } from "../types/api.contracts";
 import type { CreateItemPayload, ItemFormValues, ItemOutput } from "../types/items";
+import { extractIsoDateOnly } from "./date.utils";
 
 function resolveInitialAttributeValue(
   raw: unknown,
@@ -8,7 +8,7 @@ function resolveInitialAttributeValue(
 ): unknown {
   if (type === "boolean") return typeof raw === "boolean" ? raw : false;
   if (type === "number") return typeof raw === "number" ? raw : "";
-  if (type === "date") return typeof raw === "string" && dayjs(raw).isValid() ? raw : null;
+  if (type === "date") return typeof raw === "string" ? extractIsoDateOnly(raw) : null;
   if (type === "enum") return typeof raw === "string" ? raw : null;
   return typeof raw === "string" ? raw : "";
 }
@@ -25,25 +25,22 @@ export function buildInitialAttributesValues(
   return result;
 }
 
+function sanitizeNumberAttribute(raw: unknown): number | undefined {
+  const num = typeof raw === "number" ? raw : Number(String(raw).trim());
+  return Number.isFinite(num) ? num : undefined;
+}
+
 function sanitizeAttributeValue(
   raw: unknown,
   type: AttributeFieldDefinition["type"],
 ): unknown | undefined {
   if (type === "boolean") return typeof raw === "boolean" ? raw : undefined;
   if (raw === undefined || raw === null || raw === "") return undefined;
-  if (type === "number") {
-    const num = typeof raw === "number" ? raw : Number(String(raw).trim());
-    return Number.isFinite(num) ? num : undefined;
-  }
+  if (type === "number") return sanitizeNumberAttribute(raw);
   if (type === "date") {
-    const parsed = dayjs(String(raw));
-    return parsed.isValid() ? parsed.format("YYYY-MM-DD") : undefined;
+    return typeof raw === "string" ? (extractIsoDateOnly(raw) ?? undefined) : undefined;
   }
-  if (typeof raw === "string") {
-    const trimmed = raw.trim();
-    return trimmed || undefined;
-  }
-  return undefined;
+  return typeof raw === "string" ? raw.trim() || undefined : undefined;
 }
 
 export function sanitizeDynamicAttributes(

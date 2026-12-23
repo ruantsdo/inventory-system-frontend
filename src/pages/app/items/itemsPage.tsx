@@ -1,14 +1,16 @@
 import { Alert, Box, Group, Pagination, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { FaBoxes, FaExclamationTriangle } from "react-icons/fa";
 import {
   ActionConfirmModal,
   type ActionConfirmType,
   ResourcePageHeader,
 } from "../../../components";
+import * as itemsService from "../../../services/items";
 import type { ItemOutput } from "../../../types/api.contracts";
 import { ItemAttributesModal } from "./components/ItemAttributesModal";
+import { ItemBatchesModal } from "./components/ItemBatchesModal";
 import { ItemDetailModal } from "./components/ItemDetailModal";
 import { ItemFormModal } from "./components/ItemFormModal";
 import { ItemsFilters } from "./components/ItemsFilters";
@@ -71,6 +73,7 @@ export function ItemsPage() {
     canViewItemTypes,
     canViewManufacturers,
     canViewSuppliers,
+    canViewBatches,
     itemTypeOptions,
     manufacturerOptions,
     supplierOptions,
@@ -101,10 +104,21 @@ export function ItemsPage() {
   } = useItems();
 
   const [confirmOpened, { open: openConfirm, close: closeConfirm }] = useDisclosure(false);
+  const [batchesOpened, { open: openBatches, close: closeBatches }] = useDisclosure(false);
   const [confirmTarget, setConfirmTarget] = useState<ItemOutput | null>(null);
   const [confirmAction, setConfirmAction] = useState<
     "delete" | "deactivate" | "reactivate" | "restore"
   >("delete");
+
+  const fetchItemBatches = useCallback(
+    async (targetPage: number, pageLimit: number) => {
+      if (!selectedDetail) {
+        return { data: [], total: 0, page: 1, limit: pageLimit, totalPages: 0 };
+      }
+      return itemsService.getItemBatches(selectedDetail.id, targetPage, pageLimit);
+    },
+    [selectedDetail],
+  );
 
   const openConfirmation = (
     item: ItemOutput,
@@ -231,7 +245,17 @@ export function ItemsPage() {
         onClose={handleCloseDetail}
         detail={selectedDetail}
         loading={loadingDetail}
+        canViewBatches={canViewBatches}
+        onViewBatches={openBatches}
         resolveItemTypeSchema={resolveItemTypeSchema}
+      />
+
+      <ItemBatchesModal
+        opened={batchesOpened}
+        onClose={closeBatches}
+        itemName={selectedDetail?.name}
+        unitOfMeasurement={selectedDetail?.unitOfMeasurement}
+        fetchPage={fetchItemBatches}
       />
 
       <ItemFormModal
