@@ -16,8 +16,6 @@ import {
 } from "@mantine/core";
 import { DateInput } from "@mantine/dates";
 import "@mantine/dates/styles.css";
-import "dayjs/locale/pt-br";
-import dayjs from "dayjs";
 import { useEffect, useRef, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { FaAddressCard, FaFileAlt, FaTrash, FaUser } from "react-icons/fa";
@@ -28,7 +26,12 @@ import { useReferenceDataStore } from "../../../../stores/utils";
 import { useUtilsStore } from "../../../../stores/utils/utils.store";
 import type { ProfessionalDocumentType } from "../../../../types/api.contracts";
 import type { CreateUserFormState } from "../../../../types/createUser";
-import { resolveStateUf } from "../../../../utils";
+import {
+  extractIsoDateOnly,
+  formatDateOnlyToBr,
+  getTodayIsoDate,
+  resolveStateUf,
+} from "../../../../utils";
 
 interface UserFirstStepProps {
   mode?: "create" | "edit";
@@ -142,8 +145,8 @@ export function UserFirstStep({ mode }: UserFirstStepProps) {
     const expiresAt = watch("documentExpiresAt");
     const notes = watch("documentNotes");
 
-    const issuedAtStr = issuedAt ? dayjs(issuedAt).format("YYYY-MM-DD") : undefined;
-    const expiresAtStr = expiresAt ? dayjs(expiresAt).format("YYYY-MM-DD") : undefined;
+    const issuedAtStr = extractIsoDateOnly(issuedAt) ?? undefined;
+    const expiresAtStr = extractIsoDateOnly(expiresAt) ?? undefined;
 
     setValue(
       "professionalDocuments",
@@ -239,9 +242,9 @@ export function UserFirstStep({ mode }: UserFirstStepProps) {
                   required
                   locale="pt-br"
                   valueFormat="DD/MM/YYYY"
-                  value={field.value ? dayjs(field.value).toDate() : null}
-                  onChange={(date) => field.onChange(date ? dayjs(date).format("YYYY-MM-DD") : "")}
-                  maxDate={new Date()}
+                  value={field.value || null}
+                  onChange={(date) => field.onChange(date ?? "")}
+                  maxDate={getTodayIsoDate()}
                   error={errors.birthDate?.message}
                 />
               )}
@@ -548,13 +551,14 @@ export function UserFirstStep({ mode }: UserFirstStepProps) {
                     control={control}
                     render={({ field }) => (
                       <DateInput
-                        {...field}
                         id="create-user-doc-issued-at"
                         label="Data de Emissão"
                         placeholder="Selecione a data"
                         clearable
                         locale="pt-br"
                         valueFormat="DD/MM/YYYY"
+                        value={field.value || null}
+                        onChange={(date) => field.onChange(date ?? null)}
                       />
                     )}
                   />
@@ -565,13 +569,14 @@ export function UserFirstStep({ mode }: UserFirstStepProps) {
                     control={control}
                     render={({ field }) => (
                       <DateInput
-                        {...field}
                         id="create-user-doc-expires-at"
                         label="Data de Validade"
                         placeholder="Selecione a data"
                         clearable
                         locale="pt-br"
                         valueFormat="DD/MM/YYYY"
+                        value={field.value || null}
+                        onChange={(date) => field.onChange(date ?? null)}
                       />
                     )}
                   />
@@ -626,13 +631,12 @@ export function UserFirstStep({ mode }: UserFirstStepProps) {
                             )}
                             {doc.issuedAt && (
                               <Text size="xs" c="dimmed">
-                                <strong>Emissão:</strong> {dayjs(doc.issuedAt).format("DD/MM/YYYY")}
+                                <strong>Emissão:</strong> {formatDateOnlyToBr(doc.issuedAt)}
                               </Text>
                             )}
                             {doc.expiresAt && (
                               <Text size="xs" c="dimmed">
-                                <strong>Vencimento:</strong>{" "}
-                                {dayjs(doc.expiresAt).format("DD/MM/YYYY")}
+                                <strong>Vencimento:</strong> {formatDateOnlyToBr(doc.expiresAt)}
                               </Text>
                             )}
                             {doc.notes && (

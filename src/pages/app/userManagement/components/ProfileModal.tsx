@@ -26,7 +26,7 @@ import { getSelfData, getUserDataByID } from "../../../../services/users";
 import { useAuthStore } from "../../../../stores/auth";
 import { useUtilsStore } from "../../../../stores/utils";
 import type { UserData } from "../../../../types/user";
-import { formatToBrDate } from "../../../../utils/date.utils";
+import { formatDateOnlyToBr } from "../../../../utils/date.utils";
 
 interface ProfileModalProps {
   opened: boolean;
@@ -176,7 +176,7 @@ export function ProfileModal({ opened, handleClose, targetId }: ProfileModalProp
             />
             <Stack gap={8}>
               <InfoRow label="Nome Completo" value={user.fullName} />
-              <InfoRow label="Data de Nascimento" value={formatToBrDate(user.birthDate)} />
+              <InfoRow label="Data de Nascimento" value={formatDateOnlyToBr(user.birthDate)} />
               <InfoRow label="CPF" value={user.cpf} />
               <InfoRow label="Telefone" value={user.phone || null} />
               <InfoRow label="E-mail" value={user.email} />
@@ -215,10 +215,10 @@ export function ProfileModal({ opened, handleClose, targetId }: ProfileModalProp
                       {doc.issuer && <InfoRow label="Órgão Emissor" value={doc.issuer} />}
                       {doc.issuerState && <InfoRow label="UF Emissora" value={doc.issuerState} />}
                       {doc.issuedAt && (
-                        <InfoRow label="Data de Emissão" value={formatToBrDate(doc.issuedAt)} />
+                        <InfoRow label="Data de Emissão" value={formatDateOnlyToBr(doc.issuedAt)} />
                       )}
                       {doc.expiresAt && (
-                        <InfoRow label="Data de Validade" value={formatToBrDate(doc.expiresAt)} />
+                        <InfoRow label="Data de Validade" value={formatDateOnlyToBr(doc.expiresAt)} />
                       )}
                       {doc.notes && <InfoRow label="Observações" value={doc.notes} />}
                     </Stack>

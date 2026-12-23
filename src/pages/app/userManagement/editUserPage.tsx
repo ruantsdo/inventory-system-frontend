@@ -25,7 +25,7 @@ import {
 import { useNavigate, useParams } from "react-router";
 import * as usersService from "../../../services/users";
 import { type CreateUserFormState, EMPTY_FORM_STATE } from "../../../types/createUser";
-import { buildUserPayload, formatBrDateToIso } from "../../../utils";
+import { buildUserPayload, extractIsoDateOnly } from "../../../utils";
 import { UserFormWizard, userFullSchema } from "./common/UserFormWizard";
 
 export function EditUserPage() {
@@ -63,8 +63,8 @@ export function EditUserPage() {
             documentNumber: doc.documentNumber,
             issuer: doc.issuer || "",
             issuerState: doc.issuerState || "",
-            issuedAt: doc.issuedAt ? doc.issuedAt.substring(0, 10) : "",
-            expiresAt: doc.expiresAt ? doc.expiresAt.substring(0, 10) : "",
+            issuedAt: extractIsoDateOnly(doc.issuedAt) ?? "",
+            expiresAt: extractIsoDateOnly(doc.expiresAt) ?? "",
             notes: doc.notes || "",
           })) || [];
         const hasProfessionalDocument = professionalDocuments.length > 0;
@@ -109,7 +109,7 @@ export function EditUserPage() {
 
         reset({
           fullName: data.fullName || "",
-          birthDate: data.birthDate ? formatBrDateToIso(data.birthDate) : "",
+          birthDate: extractIsoDateOnly(data.birthDate) ?? "",
           cpf: data.cpf || "",
           phone: data.phone || "",
           email: data.email || "",

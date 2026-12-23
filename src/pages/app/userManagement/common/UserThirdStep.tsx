@@ -1,5 +1,5 @@
 import { Alert, Badge, Box, Card, Divider, Group, Stack, Text, ThemeIcon } from "@mantine/core";
-import dayjs from "dayjs";
+import { formatDateOnlyToBr } from "../../../../utils/date.utils";
 import { useFormContext } from "react-hook-form";
 import {
   FaAddressCard,
@@ -109,7 +109,7 @@ export function UserThirdStep({ allRoles, mode }: UserThirdStepProps) {
           <InfoRow label="Nome Completo" value={data.fullName} />
           <InfoRow
             label="Data de Nascimento"
-            value={data.birthDate ? new Date(data.birthDate).toLocaleDateString("pt-BR") : null}
+            value={data.birthDate ? formatDateOnlyToBr(data.birthDate) : null}
           />
           <InfoRow label="CPF" value={data.cpf || null} />
           <InfoRow label="Telefone" value={data.phone || null} />
@@ -172,13 +172,13 @@ export function UserThirdStep({ allRoles, mode }: UserThirdStepProps) {
                     {doc.issuedAt && (
                       <InfoRow
                         label="Data de Emissão"
-                        value={dayjs(doc.issuedAt).format("DD/MM/YYYY")}
+                        value={formatDateOnlyToBr(doc.issuedAt)}
                       />
                     )}
                     {doc.expiresAt && (
                       <InfoRow
                         label="Data de Validade"
-                        value={dayjs(doc.expiresAt).format("DD/MM/YYYY")}
+                        value={formatDateOnlyToBr(doc.expiresAt)}
                       />
                     )}
                     {doc.notes && <InfoRow label="Observações" value={doc.notes} />}
