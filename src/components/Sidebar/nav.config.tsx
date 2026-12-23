@@ -3,6 +3,7 @@ import {
   FaChartBar,
   FaClipboardList,
   FaIndustry,
+  FaLayerGroup,
   FaMapMarkerAlt,
   FaTachometerAlt,
   FaTags,
@@ -22,6 +23,12 @@ export const NAV_ITEMS: NavItem[] = [
     icon: <FaBoxes size={16} />,
     path: "/items",
     permission: "items.view",
+  },
+  {
+    label: "Lotes",
+    icon: <FaLayerGroup size={16} />,
+    path: "/batches",
+    permission: "batches.view",
   },
   {
     label: "Tipos de Itens",

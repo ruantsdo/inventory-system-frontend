@@ -1,4 +1,5 @@
 export { AuditsPage } from "./audits";
+export { BatchesPage } from "./batches";
 export { HomePage } from "./home";
 export { ItemsPage } from "./items";
 export { ItemTypesPage } from "./itemTypes";

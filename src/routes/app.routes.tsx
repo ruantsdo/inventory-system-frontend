@@ -2,6 +2,7 @@ import type { RouteObject } from "react-router";
 import { AppLayout } from "../layouts/AppLayout";
 import {
   AuditsPage,
+  BatchesPage,
   CreateUserPage,
   EditUserPage,
   HomePage,
@@ -82,6 +83,14 @@ export const appRoutes: RouteObject[] = [
         element: (
           <PermissionGuard permission="items.view">
             <ItemsPage />
+          </PermissionGuard>
+        ),
+      },
+      {
+        path: "batches",
+        element: (
+          <PermissionGuard permission="batches.view">
+            <BatchesPage />
           </PermissionGuard>
         ),
       },
