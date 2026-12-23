@@ -1,4 +1,9 @@
-import type { CreateUserPayload, ProfessionalDocumentType, RoleWithPermissionsOutput } from "./api.contracts";
+import type {
+  CreateUserPayload,
+  IsoDateOnly,
+  ProfessionalDocumentType,
+  RoleWithPermissionsOutput,
+} from "./api.contracts";
 
 export interface AllocationEntry {
   id: string;
@@ -18,14 +23,14 @@ export interface ProfessionalDocumentEntry {
   documentNumber: string;
   issuer?: string;
   issuerState?: string;
-  issuedAt?: string;
-  expiresAt?: string;
+  issuedAt?: IsoDateOnly;
+  expiresAt?: IsoDateOnly;
   notes?: string;
 }
 
 export interface CreateUserFormState {
   fullName: string;
-  birthDate: string;
+  birthDate: IsoDateOnly;
   cpf: string;
   phone: string;
   email: string;
@@ -43,8 +48,8 @@ export interface CreateUserFormState {
   documentNumber: string;
   documentIssuer: string;
   documentIssuerState: string;
-  documentIssuedAt: Date | null;
-  documentExpiresAt: Date | null;
+  documentIssuedAt: IsoDateOnly | null;
+  documentExpiresAt: IsoDateOnly | null;
   documentNotes: string;
   professionalDocuments: ProfessionalDocumentEntry[];
 

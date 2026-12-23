@@ -1,5 +1,5 @@
 import type { AppPermissionKey, PermissionScopeMode } from "../enums/permissions";
-import type { FacilityForSession } from "./api.contracts";
+import type { FacilityForSession, IsoTimestamp } from "./api.contracts";
 import type { AuthUser } from "./user";
 
 export type ID = string;
@@ -69,7 +69,7 @@ export interface AuthSession {
 
   activeContext: ActiveContext;
 
-  expiresAt?: string | null;
+  expiresAt?: IsoTimestamp | null;
 }
 
 export interface AuthSessionResponse {

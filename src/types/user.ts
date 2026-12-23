@@ -1,3 +1,4 @@
+import type { IsoDateOnly } from "./api.contracts";
 import type { ID } from "./permissions";
 
 export interface AuthUser {
@@ -31,8 +32,8 @@ export interface UserProfessionalDocumentPayload {
   documentNumber: string;
   issuer?: string;
   issuerState?: string;
-  issuedAt?: string;
-  expiresAt?: string;
+  issuedAt?: IsoDateOnly;
+  expiresAt?: IsoDateOnly;
   notes?: string;
 }
 
@@ -40,7 +41,7 @@ export interface UserData {
   fullName: string;
   email: string;
   cpf: string;
-  birthDate: string;
+  birthDate: IsoDateOnly;
   phone?: string;
 
   zipCode?: string;

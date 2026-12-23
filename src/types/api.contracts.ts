@@ -1,5 +1,10 @@
 import type { ID } from "./permissions";
 
+/** Data de calendário sem hora e sem fuso: "YYYY-MM-DD" */
+export type IsoDateOnly = string;
+/** Instante UTC completo (ISO 8601): "YYYY-MM-DDTHH:mm:ss.sssZ" */
+export type IsoTimestamp = string;
+
 export interface CityOutput {
   id: ID;
   name: string;
@@ -74,8 +79,8 @@ export interface UserProfessionalDocumentPayload {
   documentNumber: string;
   issuer?: string;
   issuerState?: string;
-  issuedAt?: string;
-  expiresAt?: string;
+  issuedAt?: IsoDateOnly;
+  expiresAt?: IsoDateOnly;
   notes?: string;
 }
 
@@ -83,7 +88,7 @@ export interface CreateUserPayload {
   fullName: string;
   email: string;
   cpf: string;
-  birthDate: string;
+  birthDate: IsoDateOnly;
   phone?: string | undefined;
 
   zipCode: string;
@@ -101,7 +106,7 @@ export interface CreateUserPayload {
 export interface ResendActivationPayload {
   cpf: string;
   email: string;
-  birthDate: string;
+  birthDate: IsoDateOnly;
 }
 
 export interface ConfirmActivationPayload {
@@ -123,7 +128,7 @@ export interface UpdateUserPayload {
   fullName: string;
   email: string;
   cpf: string;
-  birthDate: string;
+  birthDate: IsoDateOnly;
   phone?: string | undefined;
 
   zipCode: string;
@@ -153,7 +158,7 @@ export interface UserEditData {
   fullName: string;
   email: string;
   cpf: string;
-  birthDate: string;
+  birthDate: IsoDateOnly;
   phone?: string | undefined;
 
   zipCode?: string | undefined;
@@ -172,7 +177,7 @@ export interface UserEditData {
 export interface AuditOutput {
   id: string;
   origin: string;
-  createdAt: string;
+  createdAt: IsoTimestamp;
   action: string;
   category: string;
   severity: string;
@@ -256,11 +261,11 @@ export interface ManufacturerOutput {
   city?: { id: ID; name: string; state: string | null } | null;
   isActive: boolean;
   isDeleted?: boolean;
-  deletedAt?: string | Date | null;
+  deletedAt?: IsoTimestamp | null;
   createdByUserId?: string | null;
   updatedByUserId?: string | null;
-  createdAt: string | Date;
-  updatedAt: string | Date;
+  createdAt: IsoTimestamp;
+  updatedAt: IsoTimestamp;
   _count?: { items: number; batches: number };
 }
 
@@ -309,8 +314,8 @@ export interface ManufacturerItemOutput {
   isActive: boolean;
   itemTypeId: string | null;
   itemType?: { id: ID; slug: string; title: string } | null;
-  createdAt: string | Date;
-  updatedAt: string | Date;
+  createdAt: IsoTimestamp;
+  updatedAt: IsoTimestamp;
 }
 
 export interface PaginatedManufacturerItemsOutput {
@@ -379,11 +384,11 @@ export interface SupplierOutput {
   notes: string | null;
   isActive: boolean;
   isDeleted?: boolean;
-  deletedAt?: string | Date | null;
+  deletedAt?: IsoTimestamp | null;
   createdByUserId?: string | null;
   updatedByUserId?: string | null;
-  createdAt: string | Date;
-  updatedAt: string | Date;
+  createdAt: IsoTimestamp;
+  updatedAt: IsoTimestamp;
   _count?: { items: number; batches: number };
 }
 
@@ -433,8 +438,8 @@ export interface SupplierItemOutput {
   itemTypeId: string | null;
   itemType?: { id: ID; slug: string; title: string } | null;
   manufacturer?: { id: ID; name: string; tradeName: string | null } | null;
-  createdAt: string | Date;
-  updatedAt: string | Date;
+  createdAt: IsoTimestamp;
+  updatedAt: IsoTimestamp;
 }
 
 export interface PaginatedSupplierItemsOutput {
@@ -486,11 +491,11 @@ export interface ItemTypeOutput {
   description: string | null;
   attributesSchema: AttributesSchema | null;
   isDeleted: boolean;
-  deletedAt: string | Date | null;
+  deletedAt: IsoTimestamp | null;
   createdByUserId?: string | null;
   updatedByUserId?: string | null;
-  createdAt: string | Date;
-  updatedAt: string | Date;
+  createdAt: IsoTimestamp;
+  updatedAt: IsoTimestamp;
   _count?: { items: number };
 }
 
@@ -582,11 +587,11 @@ export interface ItemOutput {
   supplier?: { id: ID; name: string; tradeName: string | null } | null;
   version: number;
   isDeleted: boolean;
-  deletedAt: string | Date | null;
+  deletedAt: IsoTimestamp | null;
   createdByUserId?: string | null;
   updatedByUserId?: string | null;
-  createdAt: string | Date;
-  updatedAt: string | Date;
+  createdAt: IsoTimestamp;
+  updatedAt: IsoTimestamp;
   _count?: {
     batches: number;
     inventory: number;
@@ -651,10 +656,10 @@ export interface LocationOutput {
   description: string | null;
   isActive: boolean;
   isDeleted: boolean;
-  deletedAt: string | Date | null;
+  deletedAt: IsoTimestamp | null;
   deletedByUserId: string | null;
-  createdAt: string | Date;
-  updatedAt: string | Date;
+  createdAt: IsoTimestamp;
+  updatedAt: IsoTimestamp;
   _count?: {
     inventory: number;
     movements: number;
@@ -668,4 +673,161 @@ export interface PaginatedLocationsOutput {
   limit: number;
   totalPages: number;
   data: LocationOutput[];
+}
+
+export type BatchStatusType = "OPEN" | "QUARANTINED" | "RELEASED" | "CONSUMED" | "EXPIRED";
+
+export interface CreateBatchPayload {
+  itemId: string;
+  supplierId?: string | null | undefined;
+  manufacturerId?: string | null | undefined;
+  batchCode?: string | null | undefined;
+  expirationDate?: IsoDateOnly | null | undefined;
+  quantityReceived: number;
+  quantityAvailable?: number | undefined;
+  unitCost?: number | null | undefined;
+  status?: "OPEN" | "QUARANTINED" | undefined;
+}
+
+export interface UpdateBatchPayload {
+  supplierId?: string | null | undefined;
+  manufacturerId?: string | null | undefined;
+  batchCode?: string | null | undefined;
+  expirationDate?: IsoDateOnly | null | undefined;
+  unitCost?: number | null | undefined;
+}
+
+export interface QuarantineBatchPayload {
+  reason: string;
+  temperatureRecorded?: number | undefined;
+  batchInspectionReportId?: string | undefined;
+}
+
+export interface ReleaseBatchPayload {
+  reason?: string | undefined;
+}
+
+export interface ExpireBatchPayload {
+  reason?: string | undefined;
+  expirationDate?: IsoDateOnly | undefined;
+}
+
+export interface ReceiveBatchPayload {
+  quantity: number;
+  unitCost?: number | null | undefined;
+  notes?: string | undefined;
+}
+
+export interface AdjustBatchPayload {
+  physicalCountedQty: number;
+  reason: string;
+  approvedByManagerId?: string | undefined;
+}
+
+export interface QueryBatchPayload {
+  page?: number | undefined;
+  limit?: number | undefined;
+  search?: string | undefined;
+  itemId?: string | undefined;
+  supplierId?: string | undefined;
+  manufacturerId?: string | undefined;
+  status?: BatchStatusType | undefined;
+  expiringBefore?: IsoDateOnly | undefined;
+  expiringAfter?: IsoDateOnly | undefined;
+  onlyAvailable?: boolean | undefined;
+  includeDeleted?: boolean | undefined;
+  sortBy?:
+    | "expirationDate"
+    | "createdAt"
+    | "batchCode"
+    | "quantityAvailable"
+    | "status"
+    | undefined;
+  sortOrder?: "asc" | "desc" | undefined;
+}
+
+export type QueryAvailableBatchPayload = Omit<
+  QueryBatchPayload,
+  "onlyAvailable" | "includeDeleted"
+>;
+
+export interface DeepSearchBatchPayload {
+  page?: number | undefined;
+  limit?: number | undefined;
+  query?: string | undefined;
+  batchCode?: string | undefined;
+  itemId?: string | undefined;
+  supplierId?: string | undefined;
+  manufacturerId?: string | undefined;
+  status?: BatchStatusType | undefined;
+  expiringBefore?: IsoDateOnly | undefined;
+  expiringAfter?: IsoDateOnly | undefined;
+  onlyAvailable?: boolean | undefined;
+  includeDeleted?: boolean | undefined;
+  sortBy?:
+    | "expirationDate"
+    | "createdAt"
+    | "batchCode"
+    | "quantityAvailable"
+    | "status"
+    | undefined;
+  sortOrder?: "asc" | "desc" | undefined;
+}
+
+export interface BatchOutput {
+  id: ID;
+  itemId: string;
+  item?: { id: ID; identifier: string; name: string; unitOfMeasurement: string } | null;
+  supplierId: string | null;
+  supplier?: { id: ID; name: string; tradeName: string | null } | null;
+  manufacturerId: string | null;
+  manufacturer?: { id: ID; name: string; tradeName: string | null } | null;
+  batchCode: string | null;
+  expirationDate: IsoDateOnly | null;
+  quantityReceived: number | string;
+  quantityAvailable: number | string;
+  unitCost: number | string | null;
+  status: BatchStatusType;
+  createdByUserId?: string | null;
+  updatedByUserId?: string | null;
+  isDeleted: boolean;
+  deletedAt: IsoTimestamp | null;
+  deletedByUserId: string | null;
+  createdAt: IsoTimestamp;
+  updatedAt: IsoTimestamp;
+  _count?: {
+    inventory: number;
+    movements: number;
+    itemRequests: number;
+  };
+}
+
+export interface PaginatedBatchesOutput {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  data: BatchOutput[];
+}
+
+export interface ItemBatchRow {
+  id: ID;
+  batchCode: string | null;
+  expirationDate: IsoDateOnly | null;
+  quantityReceived: number | string;
+  quantityAvailable: number | string;
+  unitCost: number | string | null;
+  status: BatchStatusType;
+  isDeleted?: boolean;
+  supplier?: { id: ID; name: string; tradeName: string | null } | null;
+  manufacturer?: { id: ID; name: string; tradeName: string | null } | null;
+  createdAt?: IsoTimestamp;
+}
+
+export interface PaginatedItemBatchesOutput {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  data: ItemBatchRow[];
 }
