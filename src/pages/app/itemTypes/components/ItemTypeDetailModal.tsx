@@ -17,7 +17,7 @@ import {
 import { FaBoxes, FaClock, FaSlidersH, FaTags } from "react-icons/fa";
 import { DetailInfoRow, DetailSectionHeader } from "../../../../components";
 import { ATTRIBUTE_FIELD_TYPE_META, type ItemTypeOutput } from "../../../../types/itemTypes";
-import { formatToBrDate } from "../../../../utils/date.utils";
+import { formatTimestampToBrDateTime } from "../../../../utils/date.utils";
 
 interface ItemTypeDetailModalProps {
   opened: boolean;
@@ -183,15 +183,18 @@ export function ItemTypeDetailModal({
           <Box>
             <DetailSectionHeader icon={<FaClock size={12} />} label="Registro e Auditoria" />
             <Stack gap="xs">
-              <DetailInfoRow label="Criado em" value={formatToBrDate(String(detail.createdAt))} />
+              <DetailInfoRow
+                label="Criado em"
+                value={formatTimestampToBrDateTime(detail.createdAt)}
+              />
               <DetailInfoRow
                 label="Atualizado em"
-                value={formatToBrDate(String(detail.updatedAt))}
+                value={formatTimestampToBrDateTime(detail.updatedAt)}
               />
               {detail.deletedAt && (
                 <DetailInfoRow
                   label="Excluído em"
-                  value={formatToBrDate(String(detail.deletedAt))}
+                  value={formatTimestampToBrDateTime(detail.deletedAt)}
                 />
               )}
             </Stack>

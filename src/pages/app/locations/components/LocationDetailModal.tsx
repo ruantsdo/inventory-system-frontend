@@ -13,7 +13,7 @@ import {
 import { FaClock, FaLayerGroup, FaMapMarkerAlt } from "react-icons/fa";
 import { DetailInfoRow, DetailSectionHeader } from "../../../../components";
 import type { LocationOutput } from "../../../../types/api.contracts";
-import { formatToBrDate } from "../../../../utils/date.utils";
+import { formatTimestampToBrDateTime } from "../../../../utils/date.utils";
 
 interface LocationDetailModalProps {
   opened: boolean;
@@ -115,16 +115,16 @@ export function LocationDetailModal({
             <Stack gap={6}>
               <DetailInfoRow
                 label="Cadastrado em"
-                value={formatToBrDate(String(detail.createdAt))}
+                value={formatTimestampToBrDateTime(detail.createdAt)}
               />
               <DetailInfoRow
                 label="Atualizado em"
-                value={formatToBrDate(String(detail.updatedAt))}
+                value={formatTimestampToBrDateTime(detail.updatedAt)}
               />
               {detail.deletedAt && (
                 <DetailInfoRow
                   label="Excluído em"
-                  value={formatToBrDate(String(detail.deletedAt))}
+                  value={formatTimestampToBrDateTime(detail.deletedAt)}
                 />
               )}
             </Stack>

@@ -22,7 +22,7 @@ import {
   FaUser,
 } from "react-icons/fa";
 import type { DetailAuditOutput } from "../../../../types/api.contracts";
-import { formatToBrDate } from "../../../../utils/date.utils";
+import { formatTimestampToBrDateTime } from "../../../../utils/date.utils";
 import { useAuditTranslation } from "../hooks/useAuditTranslation";
 import { AuditSeverityBadge } from "./AuditSeverityBadge";
 
@@ -145,7 +145,7 @@ export function AuditDetailModal({ opened, onClose, detail, loading }: AuditDeta
             <SectionHeader icon={<FaCalendarAlt size={10} />} label="Identificação" />
             <Stack gap={6}>
               <InfoRow label="ID do Registro" value={detail.id} />
-              <InfoRow label="Data / Hora" value={formatToBrDate(detail.createdAt)} />
+              <InfoRow label="Data / Hora" value={formatTimestampToBrDateTime(detail.createdAt)} />
               <InfoRow label="Origem" value={detail.origin} />
               <InfoRow label="Versão do Schema" value={detail.schemaVersion} />
             </Stack>

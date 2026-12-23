@@ -1,7 +1,7 @@
 import { ActionIcon, Box, Group, Paper, Skeleton, Table, Text, Tooltip } from "@mantine/core";
 import { FaEye } from "react-icons/fa";
 import type { AuditOutput } from "../../../../types/api.contracts";
-import { formatToBrDate } from "../../../../utils/date.utils";
+import { formatTimestampToBrDateTime } from "../../../../utils/date.utils";
 import { useAuditTranslation } from "../hooks/useAuditTranslation";
 import { AuditSeverityBadge } from "./AuditSeverityBadge";
 
@@ -42,7 +42,7 @@ export function AuditsTable({ audits, loading, onViewDetail }: AuditsTableProps)
 
           <Table.Td>
             <Text size="sm" c="var(--text-main)">
-              {formatToBrDate(audit.createdAt)}
+              {formatTimestampToBrDateTime(audit.createdAt)}
             </Text>
           </Table.Td>
 

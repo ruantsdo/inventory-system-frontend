@@ -27,7 +27,7 @@ import {
 import { DetailInfoRow, DetailSectionHeader } from "../../../../components";
 import { countries } from "../../../../enums";
 import type { SupplierOutput } from "../../../../types/api.contracts";
-import { formatToBrDate } from "../../../../utils/date.utils";
+import { formatTimestampToBrDateTime } from "../../../../utils/date.utils";
 
 interface SupplierDetailModalProps {
   opened: boolean;
@@ -141,16 +141,16 @@ export function SupplierDetailModal({
               )}
               <DetailInfoRow
                 label="Cadastrado em"
-                value={formatToBrDate(String(detail.createdAt))}
+                value={formatTimestampToBrDateTime(detail.createdAt)}
               />
               <DetailInfoRow
                 label="Atualizado em"
-                value={formatToBrDate(String(detail.updatedAt))}
+                value={formatTimestampToBrDateTime(detail.updatedAt)}
               />
               {detail.deletedAt && (
                 <DetailInfoRow
                   label="Excluído em"
-                  value={formatToBrDate(String(detail.deletedAt))}
+                  value={formatTimestampToBrDateTime(detail.deletedAt)}
                 />
               )}
             </Stack>
